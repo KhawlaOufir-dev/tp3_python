@@ -8,6 +8,12 @@ Ce dépôt contient les deux exercices du TP sur la programmation orientée obje
 tp3_python/
 ├── employe.py
 ├── bibliotheque.py
+├── tests/
+│   ├── test_employe.py
+│   └── test_bibliotheque.py
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 └── README.md
 ```
 
@@ -21,14 +27,6 @@ Fichier : `employe.py`
 - La méthode `salaire_total()` est redéfinie dans les sous-classes.
 - La méthode `__str__()` de la classe de base utilise `salaire_total()`, ce qui illustre le polymorphisme.
 
-### Exécution et tests
-
-```bash
-python employe.py
-```
-
-Le bloc principal contient des tests automatisés avec `assert` pour vérifier les attributs, les calculs, l'héritage, la représentation textuelle et le polymorphisme.
-
 ## Exercice 2 — Bibliothèque
 
 Fichier : `bibliotheque.py`
@@ -38,26 +36,31 @@ Fichier : `bibliotheque.py`
 - `Magazine` hérite de `Document` et ajoute l'attribut `numero`.
 - Les sous-classes redéfinissent `afficher()` pour présenter leurs informations spécifiques.
 
-### Exécution et tests
+## Exécuter les tests automatisés
+
+Prérequis : Python 3.8 ou version ultérieure. Aucune bibliothèque externe n'est nécessaire.
+
+Depuis la racine du dépôt, exécuter :
 
 ```bash
-python bibliotheque.py
+python -m unittest discover -s tests -v
 ```
 
-Le bloc principal vérifie les attributs, les relations d'héritage, les sorties exactes de chaque méthode `afficher()` et le polymorphisme sur une collection mixte.
+La suite utilise le module standard `unittest`. Elle vérifie notamment :
 
-## Prérequis
+- l'initialisation et les attributs des objets ;
+- les calculs de salaire et les bonus ;
+- l'héritage entre les classes ;
+- les sorties des méthodes `__str__()` et `afficher()` ;
+- le polymorphisme sur des collections d'objets différents.
 
-- Python 3.8 ou version ultérieure.
-- Aucune bibliothèque externe n'est nécessaire.
-
-## Exécuter les deux exercices
-
-Depuis la racine du dépôt :
+Il est également possible d'exécuter séparément les exemples et assertions intégrés aux fichiers :
 
 ```bash
 python employe.py
 python bibliotheque.py
 ```
 
-Chaque fichier exécute ses assertions avant d'afficher les résultats des exemples. Si une assertion échoue, Python interrompt l'exécution avec une erreur permettant d'identifier le test concerné.
+## Intégration continue
+
+Le workflow GitHub Actions situé dans `.github/workflows/tests.yml` lance automatiquement la suite de tests à chaque push et à chaque pull request. Le résultat est consultable dans l'onglet **Actions** du dépôt.
